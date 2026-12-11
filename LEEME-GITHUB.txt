@@ -1,0 +1,43 @@
+RINDE - COMPILAR UNA APK INSTALABLE CON GITHUB ACTIONS
+======================================================
+
+Este paquete incluye un workflow automático. GitHub compila una APK DEBUG,
+firmada automáticamente por Android/Gradle y apta para instalar en tu celular.
+No requiere crear una clave privada ni cargar contraseñas para esta primera
+instalación. Esta APK sirve para probar la aplicación; para distribuir una
+versión RELEASE permanente y actualizarla con la misma firma, habrá que crear
+y resguardar una clave propia.
+
+1) CREAR UN REPOSITORIO
+- Entrá a github.com y creá un repositorio (preferentemente privado) llamado
+  rinde.
+
+2) SUBIR EL PROYECTO
+- Descomprimí el ZIP.
+- Subí TODO el contenido de la carpeta Rinde-GitHub al repositorio, incluyendo
+  .github/workflows/build-apk.yml. Si la web de GitHub no muestra .github,
+  subilo desde Git o GitHub Desktop.
+- Confirmá los cambios en la rama main o master.
+
+3) ESPERAR LA COMPILACIÓN
+- Abrí la pestaña Actions del repositorio.
+- Entrá a "Compilar APK instalable de Rinde".
+- Esperá que termine con tilde verde.
+- En Artifacts descargá "Rinde-APK-instalable". Es un ZIP que contiene
+  app-debug.apk.
+
+4) INSTALAR EN ANDROID
+- Descomprimí el ZIP descargado.
+- Abrí app-debug.apk desde el teléfono.
+- Si Android lo solicita, habilitá temporalmente "Instalar apps desconocidas"
+  para la aplicación desde la que abriste el archivo.
+- Confirmá la instalación.
+
+IMPORTANTE SOBRE ACTUALIZACIONES Y DATOS
+- No desinstales la app si querés conservar los datos guardados localmente.
+- Esta APK DEBUG está firmada con una clave de depuración administrada por
+  Gradle. Para futuras instalaciones desde otro entorno o una versión de
+  producción, necesitaremos una clave RELEASE propia y estable.
+- No cambies applicationId (com.rinde.app) ni la URL local usada por el WebView:
+  https://appassets.androidplatform.net/
+- Hacé copias de seguridad desde la propia aplicación antes de actualizar.
